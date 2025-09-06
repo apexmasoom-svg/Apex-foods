@@ -1,0 +1,227 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+          <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    </head>
+    <body>
+          <div class="top-btns">
+         <button style="border: none;background: none;outline: none;
+ font-size: 50px; margin-top: -11px;" id="toggleBtn" onclick="toggleMode()">◐</button>
+    </div>
+         <img src="logo foods.png" alt="" style="height: 140px;margin-top: -100px;padding-left: 80px;" class="logo">
+   
+       <center> <h1>Menu↓</h1></center>
+      <center>
+          <div class="pizzas">
+             <img src="margharity pizza.png" alt="pizza" data-aos=""><p>Margharity</p></div>
+             <div class="pizzas"><img src="veggie pizza 2.png" alt="pizza" data-aos=""><p>Veggie</p></div>
+             <div class="pizzas"><img src="menu pizza 1.png" alt="pizza" data-aos=""><p>cheese</p></div>
+             <div class="pizzas"><img src="pepporani pizza.png" alt="pizza" data-aos=""><p>pepporani</p>
+            </div>
+            
+                 </center>
+    
+      <center>
+          <div class="pizza">
+             <img src="zinger brgr.png" alt=""><p>Zinger</p></div>
+             <div class="pizza"><img src="anda waala.png" alt="burger" data-aos=""><p>Anda wala</p></div>
+             <div class="pizza"><img src="chkn brgr.png" alt="burger" data-aos=""><p>chicken</p></div>
+             <div class="pizza"><img src="cheese brgr.png" alt="burger" data-aos=""><p>cheese</p>
+            </div>
+            
+                 </center> 
+    <center>
+          <div class="pizza">
+             <img src="brosted.png" alt=""><p>broasted</p></div>
+             <div class="pizza"><img src="crispy.png" alt="fries" data-aos=""><p>Crispy</p></div>
+             <div class="pizza"><img src="spycy.png" alt="fries" data-aos=""><p>spicy</p></div>
+             <div class="pizza"><img src="popcorn.png" alt="fries" data-aos=""><p>popcorn</p>
+            </div>
+            
+                 </center>
+               <center>
+                    <div class="pizza">
+             <img src="french.png" alt=""><p>French</p></div>
+             <div class="pizza"><img src="curly.png" alt="fries" data-aos=""><p>Curly</p></div>
+             <div class="pizza"><img src="waffle .png" alt="fries" data-aos=""><p>Waffle</p></div>
+             <div class="pizza"><img src="crinkle.png" alt="fries" data-aos=""><p>Crinkle-Cut</p>
+            </div>
+        </center>
+    
+          
+      <br>
+        <br><hr> 
+           <center> <p style="opacity: 0.5; margin-top: -10px;font-size: 20px;letter-spacing: 3px;"> \\Apex-Foods.com</p></center>
+          <br>
+<div id="main">
+<p></div>
+<style>body.light {
+    background-color: white;
+    color: black;}
+    body.dark {
+        background-color: rgba(0, 0, 0, 0.904);
+        color: white;}
+        </style>
+        <script>function toggleMode() {
+            document.body.classList.toggle("dark");
+             document.body.classList.toggle("light");
+        }
+        </script>
+
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+
+    
+    const btn = document.getElementById("toggleBtn");
+    if (document.body.classList.contains("dark")) {
+      btn.innerHTML = "◐"; 
+    } else {
+      btn.innerHTML = "◐"; 
+    }
+  }
+</script>
+
+    
+    <style>
+        img {
+            height: 250px;
+            width: 300px;
+            margin-top: 100px;
+            border-radius: 17px;
+        }
+        .pizzas {
+                display: inline-block;
+            text-align: center;
+            font-size: 23px;
+            font-family: Arial, Helvetica, sans-serif,bold;
+            transition: opacity 0.5s ease;
+            transform: 0.5s ease;     
+            transition: calc(fade-out);
+                  
+        }
+        .pizzas img {
+              display: block;
+            box-shadow: 15px 15px 45px;
+            row-gap: 50px;
+            margin: 40px 10px 0px 0px;
+        }
+    
+        .pizza{
+            display: inline-block;
+            text-align: center;
+            font-size: 23px;
+            font-family: Arial, Helvetica, sans-serif,bold;
+            opacity: 0;
+            transform: translateY( 10px);
+            transition: opacity 0.8s ease-in-out;
+            transform: 0.8s ease-in-out;           
+        }
+        .pizza.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pizza img {
+            display: block;
+            box-shadow: 15px 15px 45px;
+            row-gap: 50px;
+            margin: 40px 10px 0px 0px;
+           
+        }
+        .pizza p {
+            text-shadow: 15px 15px 10px;
+            text-decoration: underline orange;
+        }
+        h1{
+            margin-top: -30px;
+            font-size: 70px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            text-decoration: underline  orange  10px;
+
+            
+        }
+        .top-btns {
+    display: flex;
+    justify-content: flex-end;
+   gap: 10px;
+    padding: 15px;
+}
+.top-btns button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+body.light #togglebtn {
+    color: black;
+}
+body.dark #togglebtn {
+    color: white;
+}
+body.dark button {
+    color: white;
+    .sip-btn{
+        border: none;
+    }
+}
+body.dark img {
+    box-shadow: 15px 15px 45px black;
+
+}
+body.dark .logo {
+    box-shadow: none;
+}
+body.dark p {
+    text-shadow: 15px 15px 10px black;
+}
+
+    </style>
+    
+    
+    <style>
+    body{
+        animation: fadeout 0.7s forwards;
+    }
+    @keyframes fadeout {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background: url(Annotation\ 2025-08-21\ 031656.png) no repeat center center fixed;
+
+}
+body::before{
+    content:"" ;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(Annotation\ 2025-08-21\ 031656.png);
+    opacity: 0.3;
+    z-index: -1;
+}
+</style>
+<script src="menu.js">
+    document.getElementbyld("order").addEventlistener("click", function(e) {
+        e.preventdefault();
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = "meal.html"  
+        }, 600);
+    });
+</script>
+    <script src="menu.js"></script>
+    
+
+<script src="script.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="meal.css">
+</head>
+<body>
+    <div class="top-btns">
+    <button style="border: none;background: none;outline: none;
+ font-size: 50px; margin-top: -11px;" id="toggleBtn" onclick="toggleMode()">◐</button>
+    </div>
+    <img src="logo foods.png" alt="" style="height: 140px;margin-top: -100px;padding-left: 80px;" class="logo">
+    
+   <center><h2 class="heading"><span class="orange">Customize</span> Your Order</h2></center>
+
+<div class="meal"><center><a href="chicken.html" class="only-text"><button class="frd"><img src="fried.png" alt="" width="150" hspace="20" style="border-radius: 17px;
+height: 330px; width: 260px;"></a><p>Chicken</p></button>
+<a href="burger.html"><button class="bgr"><img src="burger.2.png" alt="" width="" hspace="20" style="border-radius: 17px;
+ height: 330px; width: 260px;"></a><p>Burger</p></button>
+<a href="fries.html"><button class="frs"><img src="fries.png" alt="" width="150" hspace="20" style="border-radius: 17px;
+ height: 330px;width: 260px;"><p>Fries</p></button></a>
+<a href="pizza.html"><button class="pza"><img src="pizza.png" alt="" width="150" hspace="20" style="border-radius: 17px
+;height: 330px;width: 260px;"><p>Pizza</p></button></a></center></div>
+    <br>   
+      <br><br>
+        <br><hr> 
+           <center> <p style="opacity: 0.5; margin-top: -10px;font-size: 20px;letter-spacing: 2px;"> \\Apex-Foods.com</p></center>
+          <br> 
+
+<div id="main">
+<p></div>
+<style>body.light {
+    background-color: white;
+    color: black;}
+    body.dark {
+        background-color: rgba(0, 0, 0, 0.904);
+        color: white;}
+        </style>
+        <script>function toggleMode() {
+            document.body.classList.toggle("dark");
+             document.body.classList.toggle("light");
+        }
+        </script>
+
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+
+    
+    const btn = document.getElementById("toggleBtn");
+    if (document.body.classList.contains("dark")) {
+      btn.innerHTML = "◐"; 
+    } else {
+      btn.innerHTML = "◐"; 
+    }
+  }
+</script>
+
+  <style>
+    body{
+        animation: fadeout 0.7s forwards;
+    }
+    @keyframes fadeout {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+<script>
+    document.getElementbyld("order").addEventlistener("click", function(e) {
+        e.preventdefault();
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = "meal.html"  
+        }, 600);
+    });
+
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

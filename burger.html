@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="mix.css">
+</head>
+<body>
+  <div class="top-btns">
+    <button style="border: none;background: none;outline: none;  font-size: 50px; margin-top: -11px;" id="toggleBtn" onclick="toggleMode()">◐</button>
+  </div>
+  <img src="logo foods.png" alt="" style="height: 140px;margin-top: -79px;padding-left: 80px;" class="logo">
+
+  <style>
+    .top-btns {display: flex; justify-content: flex-end; gap: 10px; padding: 15px;}
+    .top-btns button {padding: 6px 12px; cursor: pointer;}
+    .logo {height: 140px; margin-top: -99; padding-left: 80px;}
+    body {font-family: Arial, sans-serif; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: #fff; animation: fadeout 0.7s forwards;}
+    fadeout {from {opacity: 0;} to {opacity: 1;}}
+    .order-box {width: 520px; padding: 25px; border-radius: 20px; text-align: center;}
+    .row {display: flex; justify-content: space-between; gap: 12px; margin-bottom: 15px;}
+    select, input {flex: 1; padding: 12px; border-radius: 18px; border: 1px solid #444; background: #222222; color: #fff; font-size: 14px;}
+    select option {background: #222; color: #fff;}
+    .quantity {display: flex; align-items: center; justify-content: center; border: 1px solid #444; border-radius: 18px; flex: 1; background: #222222; padding: 6px; color: white;}
+    .quantity button {background: transparent; border: none; font-size: 20px; color: #fff; cursor: pointer; width: 40px;}
+    .quantity span {margin: 0 12px; font-size: 18px;}
+    #submitBtn {background: white; border: none; color: black; padding: 12px 25px; font-size: 16px; border-radius: 18px; cursor: pointer; transition: 0.3s ease-in-out; margin-top: 10px;}
+    #submitBtn:hover {background:orange; color: white;}
+    .error {color: red; font-size: 13px; margin-top: 8px; display: none;}
+    .bag {background-color: #131212; border-radius: 18px; height: 280px; width: 700px; margin-top: 10px; justify-content: center; align-items: center;}
+    .heading {font-size: 50px; margin-top: -20px; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-shadow: 8px 8px 4px rgba(0, 0, 0, 0.329);}
+    .orange {color: orange; box-shadow: 0px 5px 0px; text-shadow: 0px 0px 0px;}
+    body.light #togglebtn {color: black;}
+    body.dark #togglebtn {color: white;}
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {-webkit-appearance: none; margin: 0;}
+    input[type=number] {-moz-appearance: textfield;}
+
+    /* Modal */
+    #successModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center; align-items: center;
+    }
+    #successModal .content {
+      background: #fff;
+      color: black;
+      padding: 20px 30px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    #okBtn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid black;
+      background: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #okBtn:hover {
+      background: orange;
+      color: white;
+      border: none;
+    }
+  </style>
+
+  <center><h2 class="heading"><span class="orange">Order</span> Your Burger</h2></center>
+  <center>
+    <div class="bag">
+      <div class="order-box">
+        <form id="orderForm">
+          <!-- First row -->
+          <div class="row">
+            <select id="pizza" required>
+              <option value="" disabled selected>Select your order</option>
+              <option>Zinger Burger 400/-</option>
+              <option>Cheese Burger 350/-</option>
+              <option>Anda wala Burger 200/-</option>
+              <option>Chicken Burger 380/-</option>
+            </select>
+           <input type="text" id="Email" placeholder="Email" required>
+          </div>
+
+          <!-- Second row -->
+          <div class="row">
+            <input type="text" id="name" placeholder="Name" required>
+            <input type="number" id="number" placeholder="Number" required>
+          </div>
+
+          <!-- Third row -->
+          <div class="row">
+            <input type="text" id="address" placeholder="Address" required>
+            <div class="quantity">
+              <button type="button" id="minusBtn">-</button>
+              <span id="qty">0</span>
+              <button type="button" id="plusBtn">+</button>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn">Submit</button>
+          <div id="errorMsg" class="error">⚠ Please fix errors before submitting</div>
+        </form>
+      </div>
+    </div>
+  </center>
+
+  <!-- Modal -->
+  <div id="successModal">
+    <div class="content">
+      <p id="successMsg"></p>
+      <button id="okBtn">OK</button>
+    </div>
+  </div>
+  <ul class="ul">
+  <ul class="ul">
+  <li>Cash on Delivery</li>
+   <li>check everything in the menu </li>
+  <li>Delivery within 30 minutes</li>
+  <li>Freshly prepared food, served hot 🔥</li>
+</ul>
+ <br>   
+      <br>
+        <br><hr> 
+           <center> <p style="opacity: 0.5; margin-top: -10px;font-size: 20px;letter-spacing: 2px;"> \\Apex-Foods.com</p></center>
+          <br> 
+  <script>
+    // Quantity logic
+    const qty = document.getElementById("qty");
+    const plusBtn = document.getElementById("plusBtn");
+    const minusBtn = document.getElementById("minusBtn");
+    minusBtn.disabled = true;
+
+    plusBtn.addEventListener("click", () => {
+      qty.innerText = parseInt(qty.innerText) + 1;
+      minusBtn.disabled = false;
+    });
+
+    minusBtn.addEventListener("click", () => {
+      let val = parseInt(qty.innerText);
+      if (val > 0) {
+        qty.innerText = val - 1;
+      }
+      if (parseInt(qty.innerText) === 0) {
+        minusBtn.disabled = true;
+      }
+    });
+
+    // Validation
+    const form = document.getElementById("orderForm");
+    const number = document.getElementById("number");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+      errorMsg.style.display = "none";
+
+      // Number check
+      if (number.value.length !== 11) {
+        valid = false;
+      }
+
+      // Quantity check
+      if (parseInt(qty.innerText) === 0) {
+        valid = false;
+      }
+
+      if (!valid) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      const pizza = document.getElementById("pizza").value;
+      if (pizza === "" || pizza === "disabled") {
+        errorMsg.innerText = "⚠ Please select your order!";
+        return;
+      }
+
+      // Show modal instead of alert
+      document.getElementById("successMsg").innerText =
+        "Thanks " + document.getElementById("name").value + ", your order has been submitted!";
+      document.getElementById("successModal").style.display = "flex";
+    });
+
+    // OK button → go to home.html
+    document.getElementById("okBtn").addEventListener("click", () => {
+      window.location.href = "home.html";
+    });
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+      const btn = document.getElementById("toggleBtn");
+      if (document.body.classList.contains("dark")) {
+        btn.innerHTML = "◐";
+      } else {
+        btn.innerHTML = "◐";
+      }
+    }
+  </script>
+   <div id="main">
+<p></div>
+<style>body.light {
+    background-color: white;
+    color: black;}
+    body.dark {
+        background-color: rgba(0, 0, 0, 0.904);
+        color: white;}
+        </style>
+        <script>function toggleMode() {
+            document.body.classList.toggle("dark");
+             document.body.classList.toggle("light");
+        }
+        </script>
+
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+
+    
+    const btn = document.getElementById("toggleBtn");
+    if (document.body.classList.contains("dark")) {
+      btn.innerHTML = "◐"; 
+    } else {
+      btn.innerHTML = "◐"; 
+    }
+  }
+</script>
+ <style>
+    body{
+        animation: fadeout 0.7s forwards;
+    }
+    @keyframes fadeout {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+<script>
+    document.getElementbyld("order").addEventlistener("click", function(e) {
+        e.preventdefault();
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = "meal.html"  
+        }, 600);
+    });
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
+  <style>
+    body {animation: fadeout 0.7s forwards;}
+    @keyframes fadeout {from {opacity: 0;} to {opacity: 1;}}
+  </style>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px;
+}
+.left {
+    flex: 1;
+}
+.right {
+    flex: 1.2;
+}
+.pizza {
+    display: inline-block;
+}
+.pizza-img {
+    margin-left: 50px;
+    margin-bottom: -80px;
+    width: 400px;
+    animation: spin 15s linear infinite;
+}
+@keyframes spin{
+    from {transform: rotate(0deg);}
+    to { transform: rotate(360deg);}
+}
+
+
+.orange {
+    color: orange;
+    font-size: 110px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.order {
+    background: orange;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-right: 10px;
+    height: 44px;
+    size: 100px;
+    border-radius: 16px;
+    font-size: 20px;
+    transition: background 0.5s ease-in-out;
+}
+.order:hover{
+    background: black;
+    color: white;
+    border: none;
+}
+.menu {
+    background: transparent;
+    border: 2px solid black;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 16px;
+    font-family: sans-serif;
+    transition: background 0.5s ease-in-out;
+    
+}
+.menu:hover{
+    background-color: black;
+    color: white;
+
+}
+h1{
+    font-size: 80px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin-top: -8px;
+}
+p {
+    font-size: 23px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.sin-btn{
+    
+    font-size: 19px;
+    border-radius: 17px;
+    border: 1.8px solid black;
+    height: 45px;
+    width: 119px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background 0.5s ease-in-out;
+}
+.sin-btn:hover{
+    background: black;
+    border: none;
+    color: white;
+}
+.sip-btn{
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 19px;
+    margin-left: 10px ;
+    border-radius: 17px;
+    border: none;
+    height: 47px;
+    width: 125px;
+    background-color: orange;
+    color: white;
+    cursor: pointer;
+    transition: background 0.5s ease-in-out;    
+}
+.sip-btn:hover {
+    background: black;
+    border: none;
+}
+
+
+.bg-bg{
+    background-size: cover, no-repeat;
+    opacity: 0.0;
+}
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background: url(Annotation\ 2025-08-21\ 031656.png) no repeat center center fixed ;
+    
+
+}
+body::before{
+    content:"" ;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(Annotation\ 2025-08-21\ 031656.png);
+    opacity: 0.39;
+    z-index: -1;  
+
+}
+.top-btns {
+    display: inline-block;
+    justify-content: flex-end;
+    margin-left: 1030px;
+   gap: 10px;
+   
+   
+}
+.top-btns button {
+     gap: 10px;
+    cursor: pointer;
+    margin-top: 0px;
+   
+
+}
+body.light #togglebtn {
+    color: black;
+}
+body.dark #togglebtn {
+    color: white;
+}
+body.dark button {
+    border: 1.8px solid white;
+    color: white;
+    .sip-btn{
+        border: none;
+    }
+}
+body.dark button:hover {
+    background-color: white;
+    color: black;
+    border: 1.8px white;
+}

@@ -1,0 +1,135 @@
+.meal{
+    margin-top: 80px;
+    opacity: 97%;
+}
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background: url(Annotation\ 2025-08-21\ 031656.png) no repeat center center fixed;
+   
+
+}
+body::before{
+    content:"" ;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(Annotation\ 2025-08-21\ 031656.png);
+    opacity: 0.3;
+    z-index: -1;
+    
+}
+button{
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    display: inline;
+}
+p{
+  font-size: 19px;
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+img {
+    box-shadow: 20px 20px 10px rgba(0,0,0,0.5)
+}
+.heading {
+    font-size: 55px;
+    margin-top: -20px;
+    font-family:  Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+     text-shadow: 8px 8px 4px  rgba(0, 0, 0, 0.329);
+}
+.orange {
+    color: orange; 
+        box-shadow: 0px 5px 0px;
+        text-shadow: 0px 0px 0px;
+}
+.frd{
+        transition: transform 0.5s ease-in-out,
+         background 0.5s ease-in-out;
+    cursor: pointer;
+
+}
+.frd:hover{
+    transform: translateY(-38px);
+    text-decoration: underline ;
+    text-decoration-color: orange ;
+    text-decoration-thickness: 4px;
+    
+}
+.bgr {
+        transition: transform 0.5s ease-in-out,
+         background 0.5s ease-in-out;
+    cursor: pointer;
+
+}
+.bgr:hover{
+    transform: translateY(-38px);
+    text-decoration: underline ;
+    text-decoration-color: orange ;
+    text-decoration-thickness: 4px;
+    
+}
+.frs {
+        transition: transform 0.5s ease-in-out,
+         background 0.5s ease-in-out;
+    cursor: pointer;
+
+}
+.frs:hover{
+    transform: translateY(-38px);
+    text-decoration: underline ;
+    text-decoration-color: orange ;
+    text-decoration-thickness: 4px;
+    
+}
+.pza {
+        transition: transform 0.5s ease-in-out,
+         background 0.5s ease-in-out;
+    cursor: pointer;
+
+}
+.pza:hover{
+    transform: translateY(-38px);
+    text-decoration: underline ;
+    text-decoration-color: orange ;
+    text-decoration-thickness: 4px;
+    
+}
+.logo{
+   
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    padding-top: 25px;
+}
+
+
+.top-btns {
+    display: flex;
+    justify-content: flex-end;
+   gap: 10px;
+    padding: 15px;
+}
+.top-btns button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+body.light #togglebtn {
+    color: black;
+}
+body.dark #togglebtn {
+    color: white;
+}
+body.dark button {
+    
+    color: white;
+    .sip-btn{
+        border: none;
+    }
+}
